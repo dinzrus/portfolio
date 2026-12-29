@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Russel Dinoy — Web Developer | WordPress, Webflow &amp; Framer</title>
+<meta name="description" content="Russel Dinoy is a web developer with 5 years of experience building fast, responsive, SEO-friendly websites on WordPress, Webflow, and Framer.">
+<style>
+  :root{
+    --ink:#111413;
+    --muted:#5c6663;
+    --line:#e3e7e5;
+    --bg:#fbfcfb;
+    --accent:#0f6b52;
+    --accent-soft:#eaf4f0;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* nav */
+  header{
+    position:sticky;top:0;z-index:20;background:rgba(251,252,251,.86);
+    backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-weight:700;letter-spacing:-.02em;font-size:1.02rem}
+  .brand span{color:var(--accent)}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:.9rem;color:var(--muted)}
+  nav ul a:hover{color:var(--ink)}
+  nav ul{display:none}
+  @media(min-width:720px){nav ul{display:flex}}
+
+  /* hero */
+  .hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+    background:var(--accent-soft);padding:6px 12px;border-radius:999px;
+  }
+  h1{
+    font-size:clamp(2.3rem,6vw,3.9rem);line-height:1.06;letter-spacing:-.035em;
+    font-weight:700;margin:22px 0 20px;max-width:15ch;
+  }
+  .lede{font-size:clamp(1.02rem,2vw,1.15rem);color:var(--muted);max-width:56ch}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{
+    display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;
+    font-size:.93rem;transition:.16s ease;
+  }
+  .btn-solid{background:var(--accent);color:#fff}
+  .btn-solid:hover{background:#0b5340;transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn-ghost:hover{border-color:#c9d1cd}
+
+  /* metrics strip */
+  .metrics{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--line);max-width:var(--max);margin:0 auto;padding:0 28px;width:100%}
+  .metric{padding:28px 28px;border-right:1px solid var(--line)}
+  .metric:nth-child(2n){border-right:none}
+  .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .metric b{display:block;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}
+  .metric small{color:var(--muted);font-size:.82rem}
+  @media(min-width:780px){
+    .metrics{grid-template-columns:repeat(4,1fr)}
+    .metric{border-right:1px solid var(--line)}
+    .metric:last-child{border-right:none}
+    .metric:nth-child(2n){border-right:1px solid var(--line)}
+    .metric:nth-child(-n+2){border-bottom:none}
+  }
+
+  /* sections */
+  section{padding:78px 0}
+  h2{font-size:clamp(1.6rem,3.2vw,2.1rem);letter-spacing:-.025em;line-height:1.15;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:60ch;margin-bottom:42px}
+
+  /* work cards */
+  .grid{display:grid;gap:26px}
+  @media(min-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column;transition:.2s ease;
+  }
+  .card:hover{border-color:#c9d1cd;transform:translateY(-2px);box-shadow:0 12px 32px -18px rgba(17,20,19,.35)}
+  .thumb{
+    aspect-ratio:16/10;background:var(--accent-soft);display:flex;align-items:center;
+    justify-content:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden;
+  }
+  .thumb span{
+    font-weight:700;font-size:1.35rem;letter-spacing:-.02em;color:#0f6b52;opacity:.85;
+    padding:0 20px;text-align:center;
+  }
+  .thumb img{
+    width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+    transition:transform .35s ease;
+  }
+  .card:hover .thumb img{transform:scale(1.02)}
+  .card-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{
+    font-size:.72rem;font-weight:600;letter-spacing:.03em;color:var(--accent);
+    background:var(--accent-soft);padding:4px 9px;border-radius:6px;
+  }
+  .card h3{font-size:1.12rem;letter-spacing:-.015em}
+  .card p{font-size:.92rem;color:var(--muted)}
+  .card a.more{margin-top:auto;padding-top:8px;font-size:.86rem;font-weight:600;color:var(--accent)}
+  .card a.more:hover{text-decoration:underline}
+
+  /* skills */
+  .skills{display:grid;gap:22px}
+  @media(min-width:720px){.skills{grid-template-columns:repeat(2,1fr)}}
+  .skillgroup{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .skillgroup h3{font-size:.95rem;letter-spacing:-.01em;margin-bottom:6px}
+  .skillgroup ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .skillgroup li{
+    font-size:.83rem;color:var(--muted);border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;
+  }
+
+  /* contact */
+  .contact{background:var(--ink);color:#fff;border-radius:20px;padding:52px 36px;text-align:center}
+  .contact h2{color:#fff;margin-bottom:12px}
+  .contact p{color:#a8b3af;max-width:46ch;margin:0 auto 30px}
+  .contact .btn-solid{background:#fff;color:var(--ink)}
+  .contact .btn-solid:hover{background:#e9eeec}
+  .contact .btn-ghost{background:transparent;border-color:#3a423f;color:#fff}
+  .contact .btn-ghost:hover{border-color:#5b6661}
+  .contact .btn{margin:0 5px}
+
+  footer{padding:40px 0 56px;text-align:center;color:var(--muted);font-size:.82rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="brand">Russel Dinoy<span>.</span></a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Available for remote work</span>
+      <h1>Websites that load fast, look right, and get found.</h1>
+      <p class="lede">
+        I'm Russel, a web developer with 5 years of experience building custom sites on
+        WordPress, Webflow, and Framer. I work directly with business owners and agencies —
+        from brief and Figma design through to launch, usually in three days or less.
+      </p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#work">See my work</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="metrics">
+      <div class="metric"><b>5 yrs</b><small>Building for clients</small></div>
+      <div class="metric"><b>3 days</b><small>Typical site turnaround</small></div>
+      <div class="metric"><b>BSIT</b><small>Information Technology degree</small></div>
+      <div class="metric"><b>100%</b><small>Custom, no templates</small></div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="sub">Real sites built and shipped for clients in the US, Australia, and the Philippines.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="thumb"><img src="shots/procaresva-web.png" alt="ProcaresVA website homepage" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">WordPress</span><span class="tag">Custom Build</span><span class="tag">SEO</span></div>
+            <h3>ProcaresVA</h3>
+            <p>Marketing site for a Philippines-based medical virtual assistant company. Built to convert, with clean semantic structure and sub-300ms page loads.</p>
+            <a class="more" href="https://procaresva.com" target="_blank" rel="noopener">Visit procaresva.com →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="shots/gravity-web.png" alt="Gravity Advisory website homepage" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">WordPress</span><span class="tag">Responsive</span><span class="tag">On-Page SEO</span></div>
+            <h3>Gravity Advisory</h3>
+            <p>Strategic business and financial advisory firm in Australia. Responsive WordPress build with Google Search Console and Analytics wired in from day one.</p>
+            <a class="more" href="https://gravityadvisory.com.au" target="_blank" rel="noopener">Visit gravityadvisory.com.au →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="shots/upsource-web.png" alt="Upsource website homepage" loading="lazy"></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">Performance</span></div>
+            <h3>Upsource</h3>
+            <p>Australian-led outsourcing company. WordPress and WooCommerce build with service pages, responsive layouts, and performance work on a content-heavy site.</p>
+            <a class="more" href="https://upsource.com.au" target="_blank" rel="noopener">Visit upsource.com.au →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><span>Your site here</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">Webflow</span><span class="tag">Framer</span><span class="tag">Figma</span></div>
+            <h3>Next project</h3>
+            <p>I also build in Webflow and Framer, working from Figma designs. If you've got a design and a deadline, I can turn it into a live site inside three days.</p>
+            <a class="more" href="#contact">Start a project →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>What I work with</h2>
+      <p class="sub">Full frontend and CMS depth, with a bias toward speed and clean code.</p>
+
+      <div class="skills">
+        <div class="skillgroup">
+          <h3>Frontend</h3>
+          <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive layout</li><li>Cross-browser</li></ul>
+        </div>
+        <div class="skillgroup">
+          <h3>CMS &amp; Site Builders</h3>
+          <ul><li>WordPress</li><li>WooCommerce</li><li>Webflow</li><li>Framer</li><li>Shopify</li></ul>
+        </div>
+        <div class="skillgroup">
+          <h3>Backend</h3>
+          <ul><li>PHP</li><li>Theme customization</li><li>Plugin customization</li></ul>
+        </div>
+        <div class="skillgroup">
+          <h3>Design &amp; Performance</h3>
+          <ul><li>Figma</li><li>Graphic design</li><li>Page speed</li><li>Core Web Vitals</li><li>On-page SEO</li><li>WebP &amp; lazy loading</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Got a site that needs building?</h2>
+        <p>Send me the brief or Figma file. I'll tell you honestly what it takes and how fast I can get it live.</p>
+        <a class="btn btn-solid" href="mailto:dinoyrussel@gmail.com">dinoyrussel@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+639101737965">+63 910 173 7965</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Russel Dinoy · Web Developer, Philippines</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
